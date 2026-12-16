@@ -1,0 +1,24 @@
+/* Colori del mio sito, tema scuro: stessi nomi del chiaro, così style.css non cambia */
+@define-color fondo        #0f1b21; /* notte, come il terminale */
+@define-color carta        #1a2a31;
+@define-color testo        #eceff2;
+@define-color grigio       #9aa8b2;
+@define-color linea        #2e434c;
+@define-color acqua        #39c5bb; /* verde acqua */
+@define-color acqua-chiaro #1d3b3e; /* sfondo al passaggio del mouse */
+@define-color acqua-scuro  #7fe3da; /* verde acqua leggibile come testo (qui chiaro) */
+@define-color rosa         #ff5fa8; /* rosa più luminoso, per il fondo scuro */
+@define-color rosa-chiaro  #3a1f2d;
+
+/* Barra: come il terminale, notte trasparente all'85% (si vede lo sfondo sfocato),
+   riga in basso sfumata dal verde acqua al rosa, bottoni semitrasparenti */
+@define-color barra        alpha(#0f1b21, 0.85);
+@define-color bordo-sx     #39c5bb;
+@define-color bordo-dx     #ff5fa8;
+@define-color chip         alpha(#1a2a31, 0.7);
+
+/* Giallo burro dello sfondo (orologio e centro della riga in basso) */
+@define-color giallo       #fcf0a8;
+@define-color giallo-bordo #fcf0a8;
+@define-color sul-giallo   #22282e;
+@define-color bordo-centro #fcf0a8;

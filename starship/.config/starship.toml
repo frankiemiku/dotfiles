@@ -1,0 +1,109 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+scan_timeout = 30
+
+# Prompt con i colori del mio sito e il giallo burro dello sfondo:
+# rosa (utente) → verde acqua (cartella) → rosa chiaro (ora), poi una pillola gialla per git e linguaggi.
+# La pillola è tra parentesi ( ... ): starship la mostra solo se dentro c'è qualcosa.
+# Tavolozza: "SugoiDark" per il terminale scuro. Il comando `tema` crea una copia di questo file
+# che usa "SugoiLight" (vedi sotto) e la fa leggere a starship nel tema chiaro.
+palette = "SugoiDark"
+
+format = """
+[\ue0b6](fg:rosa)\
+$os\
+$username\
+[\ue0b0](fg:rosa bg:acqua)\
+$directory\
+[\ue0b0](fg:acqua bg:ora)\
+$time\
+[\ue0b4](fg:ora)\
+( [\ue0b6](fg:giallo)\
+$git_branch\
+$git_status\
+$c\
+$nodejs\
+$python\
+$golang\
+$rust\
+[\ue0b4](fg:giallo))\
+$line_break\
+$character"""
+
+[palettes.SugoiDark]
+rosa = "#e12885"
+acqua = "#39c5bb"
+giallo = "#fcf0a8"   # giallo burro, preso dallo sfondo
+ora = "#fde6f1"      # rosa chiaro
+testo = "#22282e"
+bianco = "#ffffff"
+
+# Terminale chiaro: stessi nomi, giallo un po' più carico perché si stacchi dal fondo chiaro
+[palettes.SugoiLight]
+rosa = "#e12885"
+acqua = "#39c5bb"
+giallo = "#f9e27d"
+ora = "#fde6f1"
+testo = "#22282e"
+bianco = "#ffffff"
+
+[os]
+disabled = false
+style = "bg:rosa fg:bianco"
+format = "[ $symbol]($style)"
+
+[os.symbols]
+Arch = "\U000F08C7"
+Linux = "\U000F033D"
+
+[username]
+show_always = true
+style_user = "bg:rosa fg:bianco bold"
+style_root = "bg:rosa fg:bianco bold"
+format = "[ $user ]($style)"
+
+[directory]
+style = "bg:acqua fg:testo bold"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+symbol = "\ue0a0"
+format = "[ $symbol $branch ](bg:giallo fg:testo)"
+
+[git_status]
+format = "[($all_status$ahead_behind )](bg:giallo fg:rosa)"
+
+[c]
+symbol = "\ue61e"
+format = "[ $symbol( $version) ](bg:giallo fg:testo)"
+
+[nodejs]
+symbol = "\ue718"
+format = "[ $symbol( $version) ](bg:giallo fg:testo)"
+
+[python]
+symbol = "\ue606"
+format = "[ $symbol( $version) ](bg:giallo fg:testo)"
+
+[golang]
+symbol = "\ue627"
+format = "[ $symbol( $version) ](bg:giallo fg:testo)"
+
+[rust]
+symbol = "\ue7a8"
+format = "[ $symbol( $version) ](bg:giallo fg:testo)"
+
+[time]
+disabled = false
+time_format = "%R"
+format = "[ ♪ $time ](bg:ora fg:testo)"
+
+[line_break]
+disabled = false
+
+# Seconda riga: una nota se il comando è andato bene, una faccina triste se è fallito
+[character]
+success_symbol = "[♪ ❯](bold green)"
+error_symbol = "[\\(；´Д｀\\) ❯](bold red)"
+vimcmd_symbol = "[❮](bold green)"

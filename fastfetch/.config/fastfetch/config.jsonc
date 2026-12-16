@@ -1,0 +1,33 @@
+// fastfetch con i colori del mio sito: le chiavi usano i colori del tema di kitty
+// (verde = verde acqua #39c5bb, rosso = rosa #e12885)
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "display": {
+    "separator": "  ♪ ",
+    "color": {
+      "keys": "green",
+      "title": "red",
+      "output": "default"
+    },
+    "bar": { "char": { "elapsed": "■", "total": "□" }, "width": 10 }
+  },
+  "modules": [
+    { "type": "title", "format": "(｡•ᴗ•｡)ﾉ {user-name}@{host-name} ♪" },
+    { "type": "separator", "string": "─" },
+    { "type": "os",       "key": "(・ω・) OS" },
+    { "type": "kernel",   "key": "(•̀ᴗ•́) Kernel" },
+    { "type": "uptime",   "key": "(¬‿¬) Acceso da" },
+    { "type": "packages", "key": "(ﾉ◕ヮ◕) Pacchetti" },
+    { "type": "shell",    "key": "(・▽・) Shell" },
+    { "type": "wm",       "key": "(✿◠‿◠) WM" },
+    { "type": "theme",    "key": "(◕‿◕) Tema" },
+    { "type": "terminal", "key": "(＾▽＾) Terminale" },
+    { "type": "cpu",      "key": "(°ロ°) CPU" },
+    { "type": "gpu",      "key": "(・_・) GPU" },
+    { "type": "memory",   "key": "(｡•ᴗ•｡) RAM" },
+    { "type": "disk",     "key": "(・ω・)ゞ Disco {mountpoint}", "folders": "/:/home" },
+    { "type": "battery",  "key": "(ﾉ´ヮ`)ﾉ Batteria" },
+    "break",
+    { "type": "colors", "symbol": "circle" }
+  ]
+}

@@ -1,0 +1,78 @@
+// Barra in alto, con i colori del mio sito (vedi colori.css)
+// Le scritte con colori propri (icone, riquadri) stanno in colori-chiaro.jsonc e colori-scuro.jsonc:
+// il comando `tema` sceglie quale dei due usare collegandolo come colori.jsonc.
+{
+  "include": ["~/.config/waybar/colori.jsonc"],
+  "position": "top",
+  "height": 34,
+  "spacing": 6,
+
+  "modules-left": ["custom/saluto", "hyprland/workspaces"],
+  "modules-center": ["hyprland/window"],
+  "modules-right": ["custom/vpn", "network", "pulseaudio", "battery", "clock"],
+
+  // Etichetta rosa come il numero delle fasce del sito; un clic apre il menu
+  "custom/saluto": {
+    "tooltip": false,
+    "on-click": "wofi --show drun -C ~/.config/wofi/colori"
+  },
+
+  // Spazi di lavoro numerati in giapponese
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "format-icons": {
+      "1": "一", "2": "二", "3": "三", "4": "四", "5": "五",
+      "6": "六", "7": "七", "8": "八", "9": "九", "10": "十",
+      "default": "・"
+    }
+  },
+
+  "hyprland/window": {
+    "format": "♪ {}",
+    "max-length": 36,
+    "separate-outputs": true
+  },
+
+  "custom/vpn": {
+    "exec": "~/.config/waybar/scripts/vpn.sh",
+    "return-type": "json",
+    "interval": 3,
+    "on-click": "~/.local/bin/vpn-toggle"
+  },
+
+  "network": {
+    "interface": "wlan0",
+    "format-linked": "(・_・;) senza IP",
+    "format-disconnected": "(╥﹏╥) offline"
+    // Riquadri al passaggio del mouse: prima riga colorata, seconda coi dettagli.
+    // Il nome della rete Wi-Fi resta nascosto, anche qui (per gli screenshot).
+  },
+
+  "pulseaudio": {
+    "format-muted": "(－_－) zzZ",
+    "format-icons": { "default": ["\uf026", "\uf027", "\uf028"] },
+    "tooltip": false,
+    "on-click": "pavucontrol"
+  },
+
+  "battery": {
+    "states": { "warning": 30, "critical": 15 },
+    "format-warning": "(・_・;) {capacity}%",
+    "format-critical": "(；´Д｀) {capacity}%",
+    "format-full": "(＾▽＾) {capacity}%",
+    "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"],
+    "format-time": "{H} h {M} min"
+  },
+
+  // Un clic alterna solo ora / giorno e ora
+  "clock": {
+    // Calendario al passaggio del mouse: mesi in italiano, settimana da lunedì, oggi in rosa
+    "locale": "it_IT.UTF-8",
+    "tooltip-format": "<span font_family='CaskaydiaCove Nerd Font'>{calendar}</span>",
+    "calendar": {
+      "mode": "month",
+      "format": {
+      }
+    }
+  }
+}

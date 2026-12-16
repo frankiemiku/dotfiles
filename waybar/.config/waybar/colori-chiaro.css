@@ -1,0 +1,23 @@
+/* Colori del mio sito, tema chiaro. Il comando `tema` collega questo file o colori-scuro.css come colori.css */
+@define-color fondo        #eceff2; /* grigio argento */
+@define-color carta        #ffffff;
+@define-color testo        #22282e;
+@define-color grigio       #5f6b75;
+@define-color linea        #cfd7dd;
+@define-color acqua        #39c5bb; /* verde acqua */
+@define-color acqua-chiaro #dff4f2;
+@define-color acqua-scuro  #0f756e; /* verde acqua leggibile come testo */
+@define-color rosa         #e12885; /* rosa acceso */
+@define-color rosa-chiaro  #fde6f1;
+
+/* Barra: argento pieno, riga in basso verde acqua, bottoni bianchi */
+@define-color barra        #eceff2;
+@define-color bordo-sx     #39c5bb;
+@define-color bordo-dx     #39c5bb;
+@define-color chip         #ffffff;
+
+/* Giallo burro dello sfondo (orologio) */
+@define-color giallo       #f9e27d;
+@define-color giallo-bordo #e8c84a;
+@define-color sul-giallo   #22282e;
+@define-color bordo-centro #39c5bb;

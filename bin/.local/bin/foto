@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Screenshot di una finestra scelta con il mouse, come "hyprshot -m window".
+# Differenza: salta le finestre negli spazi di lavoro speciali (es. Proton VPN in special:vpn),
+# che non hanno un numero e fanno andare in errore hyprshot 1.3.
+#   foto           scegli una finestra (Esc per annullare)
+#   foto area      disegna un rettangolo
+#   foto schermo   tutto lo schermo
+set -euo pipefail
+
+cartella="$(xdg-user-dir PICTURES 2>/dev/null || echo "$HOME/Pictures")"
+mkdir -p "$cartella"
+file="$cartella/$(date +%Y-%m-%d-%H%M%S)_foto.png"
+
+case "${1:-finestra}" in
+  finestra)
+    attivi=$(hyprctl -j monitors | jq '[.[].activeWorkspace.id]')
+    box=$(hyprctl -j clients | jq -r --argjson attivi "$attivi" '
+      .[] | .workspace.id as $w | select($w != null and ($attivi | index($w)) != null)
+          | "\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"' | slurp -r) || exit 0
+    grim -g "$box" "$file" ;;
+  area)
+    box=$(slurp) || exit 0
+    grim -g "$box" "$file" ;;
+  schermo)
+    grim "$file" ;;
+  *) echo "uso: foto [finestra|area|schermo]"; exit 1 ;;
+esac
+
+# Copia anche negli appunti, poi avvisa con una notifica
+wl-copy --type image/png < "$file"
+notify-send -i "$file" "Foto salvata ♪ (◕‿◕✿)" "$(basename "$file")" || true

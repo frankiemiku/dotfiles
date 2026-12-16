@@ -1,0 +1,29 @@
+/* Notifiche, tema scuro: stessi nomi del chiaro */
+:root {
+  --cc-bg: #0f1b21;
+  --noti-border-color: #39c5bb;
+  --noti-bg: 26, 42, 49;
+  --noti-bg-alpha: 1;
+  --noti-bg-darker: #13222a;
+  --noti-bg-hover: #1d3b3e;
+  --noti-bg-focus: #1d3b3e;
+  --noti-close-bg: #3a1f2d;
+  --noti-close-bg-hover: #ff5fa8;
+  --text-color: #eceff2;
+  --text-color-disabled: #9aa8b2;
+  --bg-selected: #39c5bb;
+  --notification-icon-size: 48px;
+  --border: 2px solid #39c5bb;
+  --border-radius: 6px;
+  --font-size-body: 13px;
+  --font-size-summary: 14px;
+  /* colori del sito usati in style.css */
+  --acqua: #39c5bb;
+  --acqua-scuro: #7fe3da;
+  --rosa: #ff5fa8;
+  --testo: #eceff2;
+  --grigio: #9aa8b2;
+  --sul-rosa: #0f1b21;
+  --ombra: rgba(57, 197, 187, 0.3);
+  --ombra-rosa: rgba(255, 95, 168, 0.3);
+}

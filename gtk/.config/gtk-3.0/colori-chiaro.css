@@ -1,0 +1,15 @@
+/* App GTK3, tema chiaro */
+@define-color accent_color #0f756e;
+
+/* Menu delle app (wofi): la riga scelta è rosa, come nel suo style.css.
+   Deve stare qui perché questo file ha priorità più alta dello stile di wofi.
+   I nomi #inner-box e #entry esistono solo in wofi. */
+#inner-box flowboxchild#entry:selected {
+    background-color: #e12885;
+    color: #ffffff;
+}
+
+#inner-box flowboxchild#entry:selected * {
+    background-color: transparent;
+    color: #ffffff;
+}

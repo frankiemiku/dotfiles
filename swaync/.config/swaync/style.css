@@ -1,0 +1,93 @@
+/* Notifiche di swaync con la palette del mio sito.
+   Si parte dallo stile di base di swaync e si cambiano solo colori e forme.
+   I colori stanno in colori-chiaro.css e colori-scuro.css: il comando `tema` collega uno dei due come colori.css. */
+@import url("file:///etc/xdg/swaync/style.css");
+
+@import url("colori.css");
+
+* {
+  font-family: "Noto Sans CJK JP", "CaskaydiaCove Nerd Font", sans-serif;
+}
+
+/* La scheda: bianca, bordo verde acqua, riga rosa in alto, ombra dura come il sito */
+.notification-row .notification-background .notification {
+  border-top: 4px solid var(--rosa);
+  box-shadow: 4px 4px 0 var(--ombra);
+  margin: 4px 8px 8px 4px;
+}
+
+.floating-notifications .notification {
+  box-shadow: 4px 4px 0 var(--ombra);
+}
+
+/* Urgente: tutto rosa */
+.notification-row .notification-background .notification.critical {
+  border: 2px solid var(--rosa);
+  border-top: 4px solid var(--rosa);
+  box-shadow: 4px 4px 0 var(--ombra-rosa);
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .summary {
+  color: var(--acqua-scuro);
+  font-weight: bold;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .time {
+  color: var(--rosa);
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .body {
+  color: var(--testo);
+}
+
+/* (selettori lunghi come quelli di base di swaync, altrimenti vincono i suoi) */
+
+/* Bottone di chiusura: pallino rosa */
+.close-button {
+  color: var(--rosa);
+}
+
+.close-button:hover {
+  color: var(--sul-rosa);
+}
+
+/* Bottoni delle azioni */
+.notification .notification-action > button,
+.notification .notification-action {
+  border-radius: 3px;
+  color: var(--acqua-scuro);
+}
+
+/* Centro notifiche: pannello argento con bordo e ombra dura */
+.control-center {
+  border: 2px solid var(--acqua);
+  border-top: 4px solid var(--rosa);
+  border-radius: 6px;
+  box-shadow: 5px 5px 0 var(--ombra);
+}
+
+.widget-title > label {
+  color: var(--acqua-scuro);
+  font-weight: bold;
+}
+
+.widget-title > button,
+.widget-inhibitors > button {
+  background: var(--rosa);
+  color: var(--sul-rosa);
+  border: none;
+  border-radius: 3px;
+  box-shadow: 2px 2px 0 var(--ombra);
+}
+
+.widget-dnd > label {
+  color: var(--testo);
+}
+
+.widget-dnd > switch:checked {
+  background: var(--rosa);
+}
+
+.control-center .control-center-list-placeholder {
+  color: var(--grigio);
+}

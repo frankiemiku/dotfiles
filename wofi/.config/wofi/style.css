@@ -1,0 +1,91 @@
+/* Menu delle app con i colori del mio sito: argento, verde acqua e rosa */
+/* Colori: wofi legge il file "colori" (un colore per riga, scelto dal comando `tema`
+   tra colori-chiaro e colori-scuro) e mette la riga N al posto di --wofi-colorN */
+@define-color fondo        --wofi-color0;
+@define-color carta        --wofi-color1;
+@define-color testo        --wofi-color2;
+@define-color acqua        --wofi-color3;
+@define-color acqua-chiaro --wofi-color4;
+@define-color acqua-scuro  --wofi-color5;
+@define-color rosa         --wofi-color6;
+@define-color sul-rosa     --wofi-color7;
+@define-color ombra        alpha(@acqua, 0.45);
+
+* {
+    font-family: "Noto Sans CJK JP", "CaskaydiaCove Nerd Font", sans-serif;
+    font-size: 15px;
+}
+
+/* La finestra è trasparente: il pannello vero è #outer-box, così c'è spazio
+   per l'ombra dura in basso a destra, come i pannelli del sito */
+window {
+    background-color: transparent;
+}
+
+/* Pannello argento con righe diagonali in alto (come le fasce del sito),
+   bordo verde acqua, riga rosa e ombra dura */
+#outer-box {
+    margin: 0 8px 8px 0;
+    padding: 34px 12px 12px 12px;
+    background-color: @fondo;
+    background-image: repeating-linear-gradient(135deg,
+        alpha(@acqua, 0.35) 0px, alpha(@acqua, 0.35) 4px,
+        transparent 4px, transparent 8px);
+    background-size: 100% 22px;
+    background-repeat: no-repeat;
+    border: 2px solid @acqua;
+    border-top: 4px solid @rosa;
+    border-radius: 6px;
+    box-shadow: 6px 6px 0 @ombra;
+}
+
+/* Campo di ricerca bianco, come i campi del sito */
+#input {
+    margin-bottom: 10px;
+    padding: 6px 10px;
+    color: @testo;
+    background: @carta;
+    border: 1px solid @acqua;
+    border-radius: 3px;
+    box-shadow: none;
+}
+
+#input:focus {
+    border-color: @rosa;
+}
+
+#scroll,
+#inner-box {
+    background: transparent;
+}
+
+#entry {
+    padding: 5px 10px;
+    margin: 1px 0;
+    border-radius: 3px;
+}
+
+#entry #img {
+    margin-right: 10px;
+}
+
+#entry #text {
+    color: @testo;
+}
+
+#entry:hover {
+    background-color: @acqua-chiaro;
+}
+
+/* App selezionata: rosa pieno, come il bottone principale del sito */
+/* Il colore rosa è ripetuto in ~/.config/gtk-3.0/gtk.css, che altrimenti vince */
+#inner-box flowboxchild#entry:selected {
+    background-color: @rosa;
+    outline: none;
+    box-shadow: 3px 3px 0 alpha(@acqua, 0.6);
+}
+
+#inner-box flowboxchild#entry:selected #text {
+    color: @sul-rosa;
+    font-weight: bold;
+}
