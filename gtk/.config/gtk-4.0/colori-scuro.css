@@ -1,0 +1,33 @@
+/* App GTK4, tema scuro */
+@define-color accent_color      #7fe3da; /* verde acqua leggibile come testo (qui chiaro) */
+@define-color accent_bg_color   #39c5bb; /* verde acqua */
+@define-color accent_fg_color   #0f1b21;
+@define-color destructive_bg_color #ff5fa8; /* rosa */
+@define-color destructive_color    #ff8fc4;
+@define-color window_bg_color   #0f1b21; /* notte, come il terminale */
+@define-color view_bg_color     #13222a;
+@define-color headerbar_bg_color #1a2a31;
+@define-color sidebar_bg_color  #13222a;
+@define-color card_bg_color     #1a2a31;
+@define-color popover_bg_color  #1a2a31;
+
+/* Da GTK 4.16 i colori sono variabili CSS */
+:root {
+    --accent-color: #7fe3da;
+    --accent-bg-color: #39c5bb;
+    --accent-fg-color: #0f1b21;
+    --destructive-bg-color: #ff5fa8;
+    --destructive-color: #ff8fc4;
+    --window-bg-color: #0f1b21;
+    --view-bg-color: #13222a;
+    --headerbar-bg-color: #1a2a31;
+    --sidebar-bg-color: #13222a;
+    --card-bg-color: #1a2a31;
+    --popover-bg-color: #1a2a31;
+}
+
+/* App GTK4 senza libadwaita (es. pavucontrol). Proton VPN esclusa: ha il suo tema in gtk.css */
+window.background:not(.proton-app) {
+    background-color: #0f1b21;
+    color: #eceff2;
+}

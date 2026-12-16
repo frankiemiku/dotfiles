@@ -1,0 +1,37 @@
+// Scritte colorate della barra, tema chiaro (verde acqua scuro #0f756e e rosa #e12885)
+{
+  "custom/saluto": {
+    "format": "<span background='#e12885' foreground='#ffffff'> ★ </span> ようこそ (＾▽＾)/"
+  },
+  "network": {
+    "format-wifi": "<span color='#0f756e'>\uf1eb</span>\u2002\u2002{signalStrength}%",
+    "format-ethernet": "<span color='#0f756e'>\uf0e8</span>\u2002cavo",
+    "tooltip-format-wifi": "<span color='#0f756e'><b>♪ connessa (◕‿◕)</b></span>\nsegnale {signalStrength}% · {frequency} GHz",
+    "tooltip-format-ethernet": "<span color='#0f756e'><b>♪ via cavo (•̀ᴗ•́)و</b></span>",
+    "tooltip-format-disconnected": "<span color='#e12885'><b>niente internet (╥﹏╥)</b></span>"
+  },
+  "pulseaudio": {
+    "format": "<span color='#0f756e'>{icon}</span>\u2002{volume}%"
+  },
+  "battery": {
+    "format": "<span color='#0f756e'>{icon}</span>\u2002{capacity}%",
+    "format-charging": "<span color='#e12885'>\uf0e7</span>\u2002{capacity}%",
+    "format-plugged": "<span color='#0f756e'>\uf1e6</span>\u2002{capacity}%",
+    "format-alt": "<span color='#0f756e'>{icon}</span>\u2002{time}",
+    "tooltip-format-discharging": "<span color='#0f756e'><b>♪ a batteria (・ω・)</b></span>\nancora {time} · {capacity}%",
+    "tooltip-format-charging": "<span color='#e12885'><b>in carica ⚡ (＾▽＾)</b></span>\npiena tra {time} · {capacity}%",
+    "tooltip-format-full": "<span color='#0f756e'><b>piena! ♪ (๑˃ᴗ˂)ﻭ</b></span>",
+    "tooltip-format": "<span color='#0f756e'><b>♪ batteria (・ω・)</b></span>\n{capacity}%"
+  },
+  "clock": {
+    "format": "<span color='#e12885'>♪</span> {:%H:%M}",
+    "format-alt": "<span color='#e12885'>♪</span> {:%d/%m %H:%M}",
+    "calendar": {
+      "format": {
+        "months": "<span color='#0f756e'><b>♪ {} ♪</b></span>",
+        "weekdays": "<span color='#e12885'>{}</span>",
+        "today": "<span background='#e12885' color='#ffffff'><b>{}</b></span>"
+      }
+    }
+  }
+}

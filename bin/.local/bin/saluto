@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# fastfetch che si adatta alla larghezza del terminale:
+#   finestra larga  -> logo a sinistra e informazioni a destra
+#   finestra media e alta -> logo sopra e informazioni sotto
+#   altrimenti      -> solo informazioni
+# Il logo si sceglie con la variabile SALUTO_LOGO (un file di testo); se manca, usa quello di Arch.
+
+logo="${SALUTO_LOGO:-}"
+info=61   # larghezza delle righe di informazioni (una mezza finestra è larga 61 colonne)
+righe_info=18
+colonne=$(tput cols 2>/dev/null || echo 80)
+righe=$(tput lines 2>/dev/null || echo 24)
+
+if [ -n "$logo" ] && [ -r "$logo" ]; then
+  larghezza_logo=$(awk '{ if (length > m) m = length } END { print m + 0 }' "$logo")
+  altezza_logo=$(wc -l < "$logo")
+  sorgente=(-l "$logo")
+else
+  larghezza_logo=20
+  altezza_logo=8
+  sorgente=(--logo arch_small)
+fi
+
+if [ "$colonne" -ge $((larghezza_logo + 4 + info)) ]; then
+  fastfetch "${sorgente[@]}"
+elif [ "$colonne" -ge "$info" ] && [ "$righe" -ge $((altezza_logo + righe_info + 3)) ]; then
+  fastfetch "${sorgente[@]}" --logo-position top
+else
+  fastfetch --logo none
+fi

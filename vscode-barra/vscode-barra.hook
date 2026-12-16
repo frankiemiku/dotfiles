@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = visual-studio-code-bin
+
+[Action]
+Description = Barra a righe di VS Code (SugoiLight e SugoiDark)
+When = PostTransaction
+Exec = /usr/local/bin/vscode-barra

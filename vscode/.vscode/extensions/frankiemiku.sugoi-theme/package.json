@@ -1,0 +1,16 @@
+{
+  "name": "sugoi-theme",
+  "displayName": "Sugoi Theme",
+  "description": "SugoiLight e SugoiDark: argento, verde acqua e rosa, come il resto del mio desktop",
+  "version": "1.0.0",
+  "publisher": "frankiemiku",
+  "license": "MIT",
+  "engines": { "vscode": "^1.70.0" },
+  "categories": ["Themes"],
+  "contributes": {
+    "themes": [
+      { "label": "SugoiLight", "uiTheme": "vs", "path": "./themes/SugoiLight-color-theme.json" },
+      { "label": "SugoiDark", "uiTheme": "vs-dark", "path": "./themes/SugoiDark-color-theme.json" }
+    ]
+  }
+}

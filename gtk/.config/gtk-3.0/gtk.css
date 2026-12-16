@@ -1,0 +1,60 @@
+/* App GTK3 (tema Adwaita) con la palette Sugoi, in chiaro o in scuro */
+/* Colori del tema chiaro o scuro: il comando `tema` collega colori-chiaro.css o colori-scuro.css come colori.css */
+@import url("colori.css");
+
+@define-color accent_bg_color         #39c5bb;
+@define-color theme_selected_bg_color #39c5bb;
+@define-color theme_selected_fg_color #ffffff;
+
+/* Testo selezionato e righe selezionate in verde acqua */
+selection,
+*:selected,
+row:selected {
+    background-color: #39c5bb;
+    color: #ffffff;
+}
+
+/* Interruttori, caselle e barre di avanzamento */
+switch:checked,
+checkbutton check:checked,
+radiobutton radio:checked,
+progressbar progress,
+scale highlight {
+    background-color: #39c5bb;
+    border-color: #2aa89f;
+}
+
+/* Bottoni "pericolosi" (elimina, rimuovi) in rosa */
+button.destructive-action {
+    background-color: #e12885;
+    color: #ffffff;
+}
+
+/* Adwaita disegna alcune parti con immagini e ombre interne: le ricoloro una per una */
+scale highlight,
+progressbar progress {
+    background-image: none;
+}
+
+notebook > header > tabs > tab:checked {
+    box-shadow: inset 0 -3px #39c5bb;
+}
+
+entry:focus {
+    border-color: #39c5bb;
+    box-shadow: inset 0 0 0 1px #39c5bb;
+}
+
+/* Visore di documenti (Evince): trasparente come il terminale, pagina opaca.
+   La finestra non ha un nome suo: .unified è la classe delle app con libhandy. */
+window.unified.background {
+    background-color: alpha(@documenti_fondo, 0.85);
+    background-image: none;
+}
+
+window.unified headerbar,
+window.unified evview,
+window.unified iconview:not(:selected) {
+    background-color: transparent;
+    background-image: none;
+}

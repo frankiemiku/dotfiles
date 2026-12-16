@@ -1,0 +1,132 @@
+#!/usr/bin/env bash
+# Cambia il tema di tutto il desktop: scuro (predefinito) o chiaro.
+#   tema           alterna tra scuro e chiaro
+#   tema chiaro    tutto chiaro, per le foto aesthetic
+#   tema scuro     tutto scuro, per tutti i giorni
+#   tema stato     dice quale tema è attivo
+#
+# Ogni programma ha due file di colori, ...-chiaro e ...-scuro.
+# Questo comando collega quello giusto col nome che il programma legge
+# (per esempio colori.css), poi chiede ai programmi aperti di rileggerlo.
+# La scelta resta salvata in ~/.local/state/tema.
+set -euo pipefail
+
+config="${XDG_CONFIG_HOME:-$HOME/.config}"
+stato="${XDG_STATE_HOME:-$HOME/.local/state}/tema"
+attuale=$(cat "$stato" 2>/dev/null || echo scuro)
+
+case "${1:-cambia}" in
+  chiaro) scelta=chiaro ;;
+  scuro)  scelta=scuro ;;
+  cambia) if [ "$attuale" = chiaro ]; then scelta=scuro; else scelta=chiaro; fi ;;
+  stato)  echo "$attuale"; exit 0 ;;
+  *) echo "uso: tema [chiaro|scuro|stato]   (senza niente: alterna)"; exit 1 ;;
+esac
+
+mkdir -p "$(dirname "$stato")"
+echo "$scelta" > "$stato"
+
+# Collega dentro una cartella: <nome> -> <file scelto> (link relativo, nella stessa cartella)
+collega() {
+  local cartella="$1" nome="$2" file="$3"
+  if [ -e "$cartella/$file" ]; then
+    ln -sfn "$file" "$cartella/$nome"
+  fi
+}
+
+# 1. Barra (waybar): colori dello stile e delle scritte colorate
+collega "$config/waybar" colori.css   "colori-$scelta.css"
+collega "$config/waybar" colori.jsonc "colori-$scelta.jsonc"
+
+# 2. Menu delle app (wofi) e notifiche (swaync)
+collega "$config/wofi"   colori     "colori-$scelta"      # un colore per riga, letto con wofi -C
+collega "$config/swaync" colori.css "colori-$scelta.css"
+
+# 3. App GTK3 e GTK4
+collega "$config/gtk-3.0" colori.css "colori-$scelta.css"
+collega "$config/gtk-4.0" colori.css "colori-$scelta.css"
+
+# 4. Schermata di blocco (hyprlock legge i colori ogni volta che parte)
+collega "$config/hypr" hyprlock-colori.conf "hyprlock-colori-$scelta.conf"
+
+# 5. Terminale (kitty): il tema scuro è la base, tema-attivo.conf ci mette sopra il chiaro
+if [ "$scelta" = chiaro ]; then
+  ln -sfn SugoiLight.conf "$config/kitty/tema-attivo.conf"
+else
+  rm -f "$config/kitty/tema-attivo.conf"
+fi
+
+# 5b. Prompt (starship): ~/.bashrc fa leggere a starship starship-attivo.toml.
+#     Nel chiaro è una copia di starship.toml con la tavolozza "SugoiLight"
+if [ -e "$config/starship.toml" ]; then
+  if [ "$scelta" = chiaro ]; then
+    sed 's/^palette = "SugoiDark"$/palette = "SugoiLight"/' "$config/starship.toml" > "$config/starship-chiaro.toml"
+    ln -sfn starship-chiaro.toml "$config/starship-attivo.toml"
+  else
+    ln -sfn starship.toml "$config/starship-attivo.toml"
+  fi
+fi
+
+# 6. Preferenza di sistema: la leggono le app GTK4/libadwaita, i siti web nel browser
+#    (prefers-color-scheme) e le app GTK3 attraverso il nome del tema
+if command -v gsettings >/dev/null; then
+  if [ "$scelta" = chiaro ]; then
+    gsettings set org.gnome.desktop.interface color-scheme prefer-light
+    gsettings set org.gnome.desktop.interface gtk-theme Adwaita
+  else
+    gsettings set org.gnome.desktop.interface color-scheme prefer-dark
+    gsettings set org.gnome.desktop.interface gtk-theme Adwaita-dark
+  fi
+fi
+
+# 7. App KDE e Qt (Dolphin): copia i gruppi di colori dello schema in kdeglobals,
+#    lasciando com'è tutto il resto del file
+schema=SugoiLight; [ "$scelta" = scuro ] && schema=SugoiDark
+file_schema="${XDG_DATA_HOME:-$HOME/.local/share}/color-schemes/$schema.colors"
+if [ -r "$file_schema" ]; then
+  python3 -I - "$file_schema" "$config/kdeglobals" <<'EOF'
+import sys, os
+schema, destinazione = sys.argv[1], sys.argv[2]
+
+def gruppi(testo):
+    risultato, nome = {}, None
+    for riga in testo.splitlines():
+        if riga.startswith('['):
+            nome = riga
+            risultato[nome] = []
+        elif nome and riga.strip() and not riga.startswith('#'):
+            risultato[nome].append(riga)
+    return risultato
+
+nuovi = gruppi(open(schema).read())
+vecchi = gruppi(open(destinazione).read()) if os.path.exists(destinazione) else {}
+for nome, righe in nuovi.items():
+    if nome == '[General]':
+        # solo il nome dello schema: le altre voci di [General] restano
+        tenute = [r for r in vecchi.get(nome, []) if not r.startswith(('ColorScheme=', 'Name='))]
+        vecchi[nome] = tenute + [r for r in righe if r.startswith('ColorScheme=')]
+    else:
+        vecchi[nome] = righe
+with open(destinazione, 'w') as f:
+    f.write('# Impostazioni KDE locali: i colori li scrive il comando tema\n')
+    for nome, righe in vecchi.items():
+        f.write(nome + '\n' + '\n'.join(righe) + '\n\n')
+EOF
+  if command -v kwriteconfig6 >/dev/null; then
+    kwriteconfig6 --file dolphinrc --group UiSettings --key ColorScheme "$schema"
+  fi
+fi
+
+# Chiede ai programmi aperti di rileggere i colori (se non sono aperti, niente errori)
+pkill -USR2 -x waybar || true          # waybar: ricarica configurazione e stile
+pkill -USR1 -x kitty  || true          # kitty: ricarica la configurazione
+if command -v swaync-client >/dev/null; then
+  swaync-client --reload-css >/dev/null 2>&1 || true
+fi
+
+if [ "$scelta" = chiaro ]; then
+  echo "☀ tema chiaro: pronto per le foto aesthetic (◕‿◕✿)"
+else
+  echo "☾ tema scuro: riposo per gli occhi (－_－) zzZ"
+fi
+echo "  (le finestre già aperte di alcune app cambiano quando le riapri)"

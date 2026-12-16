@@ -1,0 +1,18 @@
+/* App GTK3, tema scuro (il fondo scuro lo dà Adwaita-dark, scelto da `tema`) */
+@define-color accent_color #7fe3da;
+
+/* Menu delle app (wofi): la riga scelta è rosa, come nel suo style.css.
+   Deve stare qui perché questo file ha priorità più alta dello stile di wofi.
+   I nomi #inner-box e #entry esistono solo in wofi. */
+#inner-box flowboxchild#entry:selected {
+    background-color: #ff5fa8;
+    color: #0f1b21;
+}
+
+#inner-box flowboxchild#entry:selected * {
+    background-color: transparent;
+    color: #0f1b21;
+}
+
+/* Fondo del visore di documenti: lo stesso del terminale */
+@define-color documenti_fondo #0f1b21;

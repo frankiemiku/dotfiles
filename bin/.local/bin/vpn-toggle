@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Mostra/nasconde la finestra di Proton VPN nello spazio speciale "vpn" senza chiudere l'app.
+# Se l'app non è aperta, la avvia. Scorciatoia: Super+N (anche clic sul modulo VPN della barra).
+set -u
+
+class="proton.vpn.app.gtk"
+
+window_field() {
+    hyprctl clients -j | jq -r --arg class "$class" \
+        "first(.[] | select(.class == \$class) | $1) // empty"
+}
+
+vpn_visible() {
+    hyprctl monitors -j | jq -e \
+        'any(.[]; .focused and .specialWorkspace.name == "special:vpn")' >/dev/null
+}
+
+toggle() {
+    hyprctl dispatch 'hl.dsp.workspace.toggle_special("vpn")' >/dev/null
+}
+
+addr=$(window_field .address)
+
+if [ -z "$addr" ]; then
+    setsid -f protonvpn-app >/dev/null 2>&1
+    for _ in $(seq 1 50); do
+        [ -n "$(window_field .address)" ] && break
+        sleep 0.1
+    done
+    [ -n "$(window_field .address)" ] && ! vpn_visible && toggle
+    exit 0
+fi
+
+if [ "$(window_field .workspace.name)" != "special:vpn" ]; then
+    hyprctl dispatch "hl.dsp.window.move({ workspace = \"special:vpn\", follow = false, window = \"address:$addr\" })" >/dev/null
+    exit 0
+fi
+
+toggle

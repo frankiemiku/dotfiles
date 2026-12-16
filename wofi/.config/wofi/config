@@ -1,0 +1,8 @@
+prompt=なにする？ (・ω・)
+insensitive=true
+width=480
+height=380
+allow_images=true
+image_size=24
+hide_scroll=true
+no_actions=true

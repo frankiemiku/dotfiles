@@ -1,0 +1,122 @@
+#!/bin/sh
+# Ritocchi a VS Code per SugoiLight e SugoiDark: barra in alto
+# a righe diagonali, tab attiva a finestrella, ombre dure, scrollbar arrotondata
+# e qualche faccina quando editor e pannelli sono vuoti.
+# I colori li dà il tema; righe, ombre e angoli un tema non li può fare, quindi
+# si aggiunge un foglio di stile a VS Code e si aggiorna la sua impronta in
+# product.json (senza, VS Code dice che l'installazione è danneggiata).
+# Va lanciato con sudo; l'hook di pacman lo rilancia dopo ogni aggiornamento.
+set -eu
+
+APP=/usr/share/code/resources/app
+PAGINA=vs/code/electron-browser/workbench/workbench.html
+CARTELLA=$APP/out/$(dirname "$PAGINA")
+
+[ -f "$APP/out/$PAGINA" ] || { echo "VS Code non trovato in $APP" >&2; exit 1; }
+
+cat > "$CARTELLA/sugoi-barra.css" <<'CSS'
+/* Barra in alto a righe diagonali */
+.monaco-workbench .part.titlebar {
+	background-image: repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.16) 0 6px, transparent 6px 12px) !important;
+}
+
+/* Ricerca in mezzo alla barra: ombra dura */
+.monaco-workbench .part.titlebar .command-center .command-center-center {
+	border-radius: 3px !important;
+	box-shadow: 2px 2px 0 #0f756e;
+}
+
+/* Tab attiva come una finestrella: striscia turchese a righe in alto */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active > .tab-border-top-container {
+	height: 6px !important;
+	background-image: repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.28) 0 3px, transparent 3px 6px) !important;
+}
+
+/* Con le tab nuove di VS Code ("collegate") la striscia sopra è nascosta:
+   le righe vanno sul riempimento della tab, alto 6px in cima */
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active > .tab-fill {
+	background-image:
+		repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.28) 0 3px, transparent 3px 6px),
+		linear-gradient(#39c5bb, #39c5bb) !important;
+	background-size: 100% 6px !important;
+	background-repeat: no-repeat !important;
+	background-position: top !important;
+}
+
+/* Ombre dure (4px 4px, turchese) invece di quelle sfumate */
+.monaco-workbench .quick-input-widget,
+.monaco-workbench .suggest-widget,
+.monaco-workbench .monaco-hover,
+.monaco-workbench .find-widget,
+.monaco-workbench .parameter-hints-widget,
+.monaco-workbench .notification-toast,
+.monaco-workbench .monaco-menu-container,
+.monaco-workbench .context-view .monaco-menu {
+	border-radius: 6px !important;
+	box-shadow: 4px 4px 0 rgb(57 197 187 / 0.35) !important;
+}
+.monaco-workbench.vs-dark .quick-input-widget,
+.monaco-workbench.vs-dark .suggest-widget,
+.monaco-workbench.vs-dark .monaco-hover,
+.monaco-workbench.vs-dark .find-widget,
+.monaco-workbench.vs-dark .parameter-hints-widget,
+.monaco-workbench.vs-dark .notification-toast,
+.monaco-workbench.vs-dark .monaco-menu-container,
+.monaco-workbench.vs-dark .context-view .monaco-menu {
+	box-shadow: 4px 4px 0 rgb(57 197 187 / 0.5) !important;
+}
+
+/* Editor vuoto: una faccina che saluta al posto del logo di VS Code */
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark-wrapper .editor-group-watermark .letterpress {
+	background-image: none !important;
+	aspect-ratio: auto !important;
+	display: flex;
+	justify-content: center;
+}
+.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark-wrapper .editor-group-watermark .letterpress::after {
+	content: "(•ω•)ﾉ\A ようこそ";
+	white-space: pre;
+	text-align: center;
+	font-family: "Noto Sans CJK JP", sans-serif;
+	font-size: 40px;
+	line-height: 1.4;
+	color: #39c5bb;
+}
+
+/* Pannelli vuoti: ricerca senza risultati e nessun problema nel codice */
+.search-view .messages > .message:first-child::before {
+	content: "(´・ω・`) ";
+}
+/* :only-child: solo "nessun problema"; "nascosti dai filtri" ha anche un link */
+.markers-panel .markers-panel-container .message-box-container > span:only-child::before {
+	content: "(ˆ▽ˆ) ";
+}
+
+/* Scrollbar con gli angoli piccoli */
+.monaco-scrollable-element > .scrollbar > .slider {
+	border-radius: 3px;
+}
+CSS
+chmod 644 "$CARTELLA/sugoi-barra.css"
+
+if ! grep -q 'sugoi-barra.css' "$APP/out/$PAGINA"; then
+	sed -i 's|\(<link rel="stylesheet" href="../../../workbench/workbench.desktop.main.css">\)|\1\n\t\t<link rel="stylesheet" href="./sugoi-barra.css">|' "$APP/out/$PAGINA"
+	grep -q 'sugoi-barra.css' "$APP/out/$PAGINA" || { echo "workbench.html è cambiato: barra non aggiunta" >&2; exit 1; }
+fi
+
+python3 -I - "$APP" "$PAGINA" <<'PY'
+import base64, hashlib, json, sys
+app, pagina = sys.argv[1], sys.argv[2]
+with open(f"{app}/out/{pagina}", "rb") as f:
+    impronta = base64.b64encode(hashlib.sha256(f.read()).digest()).decode().rstrip("=")
+with open(f"{app}/product.json", encoding="utf-8") as f:
+    testo = f.read()
+prodotto = json.loads(testo)
+vecchia = prodotto["checksums"][pagina]
+if vecchia != impronta:
+    # Sostituisce solo l'impronta, il resto del file resta com'è
+    with open(f"{app}/product.json", "w", encoding="utf-8") as f:
+        f.write(testo.replace(vecchia, impronta, 1))
+PY
+
+echo "Barra a righe pronta: riapri VS Code."

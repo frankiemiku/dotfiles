@@ -1,0 +1,132 @@
+/* App GTK4 / libadwaita con la palette Sugoi, in chiaro o in scuro */
+/* Colori del tema chiaro o scuro: il comando `tema` collega colori-chiaro.css o colori-scuro.css come colori.css */
+@import url("colori.css");
+
+/* App GTK4 senza libadwaita (es. pavucontrol): ogni foglio di stile ha i suoi
+   nomi di colore, quindi qui si ricolorano direttamente le parti */
+
+selection,
+row:selected {
+    background-color: #39c5bb;
+    color: #ffffff;
+}
+
+switch:checked,
+check:checked,
+radio:checked,
+progressbar > trough > progress,
+scale > trough > highlight {
+    background-color: #39c5bb;
+    background-image: none;
+    border-color: #2aa89f;
+    color: #ffffff;
+}
+
+notebook > header > tabs > tab:checked {
+    box-shadow: inset 0 -3px #39c5bb;
+}
+
+entry:focus-within,
+text:focus-within {
+    outline-color: alpha(#39c5bb, 0.6);
+}
+
+button.destructive-action {
+    background-color: #e12885;
+    color: #ffffff;
+}
+
+/* ── Proton VPN ──────────────────────────────────────────────────────────
+   L'app è fatta solo per il tema scuro: le sue finestre hanno la classe
+   .proton-app. Qui diventa scura come il terminale, con verde acqua e rosa
+   al posto del viola di Proton. */
+window.proton-app,
+window.proton-app.background {
+    background-color: #0f1b21;
+    background-image: none;
+    color: #eceff2;
+}
+
+.proton-app headerbar {
+    background: #1a2a31;
+    background-image: none;
+    color: #eceff2;
+    border-bottom: 2px solid #39c5bb;
+    box-shadow: none;
+}
+
+/* Connetti: rosa pieno con ombra dura.
+   Il foglio "legacy" di Proton colora i bottoni con background-image,
+   che copre il colore: per questo va tolta. */
+.proton-app button.primary,
+.proton-app button.primary:not(:disabled) {
+    background-color: #e12885;
+    background-image: none;
+    border-color: #e12885;
+    color: #ffffff;
+    border-radius: 3px;
+    box-shadow: 3px 3px 0 alpha(#39c5bb, 0.45);
+}
+
+.proton-app button.primary:hover,
+.proton-app button.primary:focus,
+.proton-app button.primary:active {
+    background-color: #f0479b;
+    background-image: none;
+    border-color: #f0479b;
+}
+
+/* Disconnetti e cambia server: solo bordo */
+.proton-app button.danger {
+    background-color: transparent;
+    background-image: none;
+    border-color: #e12885;
+    color: #ff8fc4;
+    border-radius: 3px;
+}
+
+.proton-app button.secondary {
+    background-color: transparent;
+    background-image: none;
+    border-color: #39c5bb;
+    color: #7fe3da;
+    border-radius: 3px;
+}
+
+.proton-app entry {
+    background-color: #1a2a31;
+    color: #eceff2;
+    border: 1px solid #39c5bb;
+    border-radius: 3px;
+}
+
+/* Stato: verde acqua se protetta, rosa se no */
+.proton-app #status-title-row.protected {
+    color: #39c5bb;
+}
+
+.proton-app #status-title-row.unprotected {
+    color: #ff5fa8;
+}
+
+.proton-app #main-widget.vpn-connected {
+    background-image: linear-gradient(to bottom, alpha(#39c5bb, 0.28) 0%, alpha(#39c5bb, 0) 160px);
+}
+
+.proton-app #main-widget.vpn-disconnected {
+    background-image: linear-gradient(to bottom, alpha(#e12885, 0.25) 0%, alpha(#e12885, 0) 160px);
+}
+
+/* Righe dell'elenco dei server */
+.proton-app row:hover {
+    background-color: alpha(#39c5bb, 0.12);
+}
+
+.proton-app row:selected {
+    background-color: alpha(#39c5bb, 0.25);
+    color: #eceff2;
+}
+
+.proton-app levelbar block.filled {
+    background-color: #39c5bb;
+}

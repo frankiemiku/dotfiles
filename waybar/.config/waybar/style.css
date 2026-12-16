@@ -1,0 +1,145 @@
+/* Barra in alto in stile "finestra anni 2000" */
+@import "colori.css";
+
+* {
+    font-family: "Noto Sans CJK JP", "CaskaydiaCove Nerd Font", sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+/* La barra: fondo e riga in basso vengono da colori-chiaro.css o colori-scuro.css.
+   La riga è una sfumatura (linear-gradient) alta 2px appoggiata in fondo:
+   in chiaro tutta verde acqua, in scuro verde acqua → giallo → rosa. */
+window#waybar {
+    background-color: @barra;
+    background-image: linear-gradient(to right, @bordo-sx, @bordo-centro, @bordo-dx);
+    background-size: 100% 2px;
+    background-position: left bottom;
+    background-repeat: no-repeat;
+    color: @testo;
+}
+
+/* Riquadro al passaggio del mouse: pannello bianco,
+   bordo verde acqua e una riga rosa in alto */
+tooltip {
+    background-color: @carta;
+    border: 2px solid @acqua;
+    border-top: 3px solid @rosa;
+    border-radius: 3px;
+    padding: 0;
+}
+
+/* Testo più piccolo della barra e poco spazio intorno, così il riquadro resta basso */
+tooltip label {
+    padding: 2px 6px;
+    margin: 0;
+    color: @testo;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+/* Saluto a sinistra: righe diagonali */
+#custom-saluto {
+    margin: 0;
+    padding: 0 14px 0 8px;
+    color: @carta;
+    background-color: @acqua;
+    background-image: repeating-linear-gradient(-45deg,
+        alpha(@carta, 0.18) 0px, alpha(@carta, 0.18) 6px,
+        transparent 6px, transparent 12px);
+}
+
+/* Spazi di lavoro: quadratini con ombra dura */
+#workspaces {
+    margin: 0 4px;
+}
+
+#workspaces button {
+    min-width: 24px;
+    margin: 5px 3px;
+    padding: 0 4px;
+    color: @acqua-scuro;
+    background: @chip;
+    border: 1px solid @acqua;
+    border-radius: 3px;
+    box-shadow: 2px 2px 0 alpha(@acqua, 0.35);
+}
+
+#workspaces button:hover {
+    background: @acqua-chiaro;
+}
+
+#workspaces button.active {
+    color: @carta;
+    background: @rosa;
+    border-color: @rosa;
+    box-shadow: 2px 2px 0 alpha(@rosa, 0.35);
+}
+
+#workspaces button.urgent {
+    color: @rosa;
+    background: @rosa-chiaro;
+    border-color: @rosa;
+}
+
+/* Titolo della finestra */
+#window {
+    margin: 0 16px;
+    color: @grigio;
+}
+
+/* Moduli a destra: etichette bianche con bordo verde acqua e ombra dura */
+#custom-vpn,
+#network,
+#pulseaudio,
+#battery,
+#clock {
+    margin: 5px 0;
+    padding: 0 10px;
+    color: @testo;
+    background: @chip;
+    border: 1px solid @acqua;
+    border-radius: 3px;
+    box-shadow: 2px 2px 0 alpha(@acqua, 0.35);
+}
+
+/* Orologio giallo burro, come il pezzo git del prompt (il giallo viene dallo sfondo) */
+#clock {
+    margin-right: 10px;
+    color: @sul-giallo;
+    background: @giallo;
+    border-color: @giallo-bordo;
+    box-shadow: 2px 2px 0 alpha(@rosa, 0.35);
+}
+
+/* VPN: verde acqua accesa, grigia spenta, rosa se il kill switch blocca internet */
+#custom-vpn.on {
+    color: @carta;
+    background: @acqua-scuro;
+    border-color: @acqua-scuro;
+}
+
+#custom-vpn.off {
+    color: @grigio;
+    border-color: @linea;
+    box-shadow: none;
+}
+
+#custom-vpn.blocked,
+#battery.critical:not(.charging),
+#network.disconnected {
+    color: @carta;
+    background: @rosa;
+    border-color: @rosa;
+    box-shadow: 2px 2px 0 alpha(@rosa, 0.35);
+}
+
+#battery.warning:not(.charging),
+#pulseaudio.muted {
+    color: @rosa;
+    background: @rosa-chiaro;
+    border-color: @rosa;
+}
